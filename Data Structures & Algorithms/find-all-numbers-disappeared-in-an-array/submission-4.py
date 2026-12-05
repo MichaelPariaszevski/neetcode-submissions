@@ -1,0 +1,12 @@
+class Solution:
+    def findDisappearedNumbers(self, nums: List[int]) -> List[int]:
+        for i in range(len(nums)): 
+            nums[abs(nums[i]) - 1] = -1 * nums[abs(nums[i]) - 1] if nums[abs(nums[i]) - 1] > 0 else nums[abs(nums[i]) - 1]
+
+        result_arr: List[int] = []
+
+        for i in range(len(nums)): 
+            if nums[i] > 0: 
+                result_arr.append(i + 1)
+
+        return result_arr
